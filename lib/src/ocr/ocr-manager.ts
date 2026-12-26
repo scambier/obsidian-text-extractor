@@ -9,6 +9,7 @@ import {
 } from '../globals'
 import type { OcrOptions } from '../types'
 import type { ocrLangs } from './ocr-langs'
+import { formatOcrText, normalizeOcrText } from './format-text'
 import { extractTextByMacOCR } from './ocr-mac'
 
 /**
@@ -126,20 +127,15 @@ class OCRManager {
       name: file.basename,
       options,
     })
-    const text = res.text
-      // Replace \n with spaces
-      .replace(/\n/g, ' ')
-      // Trim multiple spaces
-      .replace(/ +/g, ' ')
-      .trim()
-    return text
+    return normalizeOcrText(res.text)
   }
 
   async #getImageText(file: TFile, options: OcrOptions): Promise<string> {
     // Get the text from the cache if it exists
     const cache = await readCache(file)
     if (cache) {
-      return cache.text ?? FAILED_TO_EXTRACT
+      const text = cache.text ?? FAILED_TO_EXTRACT
+      return cache.langs ? formatOcrText(text, Platform.isWin) : text
     }
 
     if (Platform.isMobileApp || !Buffer) {
@@ -171,7 +167,7 @@ class OCRManager {
           file.path,
           langs
         )
-        resolve(text)
+        resolve(useSystemOCR ? text : formatOcrText(text, Platform.isWin))
       } catch (e) {
         // In case of error (unreadable PDF or timeout) just add
         // an empty string to the cache
