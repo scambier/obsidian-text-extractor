@@ -29,11 +29,11 @@
     "@types/jest": "^27.5.2",
     "@types/node": "^20.19.43",
     "@types/pako": "^2.0.4",
-    "@vitest/coverage-v8": "^2.1.9",
+    "@vitest/coverage-v8": "^4.1.12",
     "babel-jest": "^27.5.1",
     "builtin-modules": "^3.3.0",
     "jest": "^27.5.1",
-    "obsidian": "^1.13.1",
+    "obsidian": "^1.16.0",
     "prettier": "^2.8.8",
     "rollup": "^2.80.0",
     "rollup-plugin-base64": "^1.0.1",
@@ -44,14 +44,14 @@
     "rollup-plugin-web-worker-loader": "^1.7.0",
     "tslib": "2.3.1",
     "typescript": "^4.9.5",
-    "vitest": "^2.1.9"
+    "vitest": "^4.1.12"
   },
   "dependencies": {
     "@apollo/utils.createhash": "^3.0.1",
-    "mammoth": "^1.12.2",
+    "mammoth": "^1.13.1",
     "p-queue": "^7.4.1",
     "pure-md5": "^0.1.14",
     "tesseract.js": "^3.0.3",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.1/xlsx-0.20.1.tgz"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.2/xlsx-0.20.2.tgz"
   }
 }
